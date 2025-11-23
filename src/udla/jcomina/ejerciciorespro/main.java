@@ -28,48 +28,52 @@ public class main {
                     bodegaGeneral.registroVentas(id,cantidad);
                     break;
                 case 4:
+                    System.out.println("-------- Reabastecer tu inventario --------");
+                    System.out.println("Ingrese el ID del producto a reabastecer: ");
+                    int idReabastecer = sc.nextInt();
+                    System.out.println("Ingrese la cantidad a reabastecer: ");
+                    int cantidadReabastecer = sc.nextInt();
+                    bodegaGeneral.reabastecerStock(idReabastecer,cantidadReabastecer);
+                    break;
+                case 5:
                     System.out.println("Ingrese el ID del producto a eliminar: ");
                     int idEliminar = sc.nextInt();
                     bodegaGeneral.eliminarproducto(idEliminar);
-                    break;
-                case 5:
+                case 6:
                     System.out.println("Ingrese el ID del producto a modificar: ");
                     int idmodificar = sc.nextInt();
                     sc.nextLine();
-                    System.out.println("Nuevo nombre del producto: ");
-                    String nuevoNombre = sc.nextLine();
-                    System.out.println("Nuevo precio del producto: ");
-                    double nuevoPrecio = sc.nextDouble();
-                    bodegaGeneral.modificarProducto(idmodificar,nuevoNombre,nuevoPrecio);
-                    break;
-                case 6:
-                    bodegaGeneral.vertodo();
+                    bodegaGeneral.modificarProducto(idmodificar);
                     break;
                 case 7:
-                    bodegaGeneral.reporte();
+                    bodegaGeneral.vertodo();
                     break;
                 case 8:
+                    bodegaGeneral.reporte();
+                    break;
+                case 9:
                     System.out.println("Gracias por usar nuestro sistema");
                     break;
                 default:
                     System.out.println("Opcion invalida, intente nuevamente");
             }
-        } while (opc!=8);
+        } while (opc!=9);
     }
 
 
     public static void menu(){
         System.out.println("\n===========================================");
-        System.out.println("          SISTEMA DE GESTIÓN DEL ALMACENAMIENTO");
+        System.out.println("    SISTEMA DE GESTIÓN DEL ALMACENAMIENTO");
         System.out.println("===========================================");
         System.out.println("1. Registrar producto Electrodomestico");
         System.out.println("2. Registrar producto Celular");
         System.out.println("3. Vender producto");
-        System.out.println("4. Eliminar producto");
-        System.out.println("5. Modificar producto");
-        System.out.println("6. Consultar producto");
-        System.out.println("7. Reporte General de la bodega");
-        System.out.println("8. Salir");
+        System.out.println("4. Reabastecer Stock");
+        System.out.println("5. Eliminar producto");
+        System.out.println("6. Modificar producto");
+        System.out.println("7. Consultar producto");
+        System.out.println("8. Reporte General de la bodega");
+        System.out.println("9. Salir");
         System.out.println("Ingrese una opcion: ");
     }
 
@@ -92,14 +96,14 @@ public class main {
         System.out.println("Tiempo de reabastecimiento: ");
         int tiempoReabasteciemiento = sc.nextInt();
         sc.nextLine();
-        System.out.println("Eficiencia energetica: ");
-        String eficienciaenergetica = sc.nextLine();
+        System.out.print("Categoría (Linea Blanca / Climatizacion / Pequeños / Limpieza): ");
+        String categoria = sc.nextLine();
         System.out.println("Voltaje: ");
         int voltaje = sc.nextInt();
         System.out.println("Garantia: ");
         int garanti = sc.nextInt();
 
-        Electrodomestico nuevoElectrodomestico = new Electrodomestico(id,nombre,cantidad,preciodeventa,preciocompra,diaentrega,tiempoReabasteciemiento,eficienciaenergetica,voltaje,garanti);
+        Electrodomestico nuevoElectrodomestico = new Electrodomestico(id,nombre,cantidad,preciodeventa,preciocompra,diaentrega,tiempoReabasteciemiento,categoria,voltaje,garanti);
         bodegaGeneral.agregarProducto(nuevoElectrodomestico);
 
     }
@@ -135,6 +139,8 @@ public class main {
         bodegaGeneral.agregarProducto(nuevoCelular);
 
     }
+
+
 
 
 

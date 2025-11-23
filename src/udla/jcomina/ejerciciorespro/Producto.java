@@ -69,6 +69,10 @@ public class Producto {
         this.pvp = pvp;
     }
 
+    public void setCantidad(int cantidad) {
+        this.cantidad = cantidad;
+    }
+
     public boolean disminucionCantidad(int cantidad){
         if (cantidad <= this.cantidad && cantidad > 0 ){
             this.cantidad -= cantidad;
